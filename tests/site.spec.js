@@ -171,7 +171,7 @@ test.describe('Formulaire : durées et prix', () => {
     ['conf', '1 journée', /^850 \$/],
     ['conf', '2 jours', /^1 305 \$/],
     ['conf', '3 jours et plus', /^Sur soumission/],
-    ['quatuor', '1 journée', /^1 050 \$/],
+    ['quatuor', '1 journée', /^1 300 \$/],
     ['quatuor', '2 jours et plus', /^Sur soumission/],
     ['perso', '1 journée', /^Sur soumission/],
   ];
