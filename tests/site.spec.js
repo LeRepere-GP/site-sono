@@ -157,7 +157,7 @@ test.describe('Formulaire : durées et prix', () => {
     expect(await durees(page)).toEqual(['1 journée', '2 jours', '3 à 7 jours', 'Plus de 7 jours']);
     await page.check('input[data-cle=conf]');
     expect(await durees(page)).toEqual(['1 journée', '2 jours', '3 jours et plus']);
-    await page.check('input[data-cle=trio]');
+    await page.check('input[data-cle=quatuor]');
     expect(await durees(page)).toEqual(['1 journée', '2 jours et plus']);
     await page.check('input[data-cle=perso]');
     expect(await durees(page)).toEqual(['1 journée', '2 jours', '3 à 7 jours', 'Plus de 7 jours']);
@@ -171,8 +171,8 @@ test.describe('Formulaire : durées et prix', () => {
     ['conf', '1 journée', /^665 \$/],
     ['conf', '2 jours', /^1 130 \$/],
     ['conf', '3 jours et plus', /^Sur soumission/],
-    ['trio', '1 journée', /^1 150 \$/],
-    ['trio', '2 jours et plus', /^Sur soumission/],
+    ['quatuor', '1 journée', /^1 250 \$/],
+    ['quatuor', '2 jours et plus', /^Sur soumission/],
     ['perso', '1 journée', /^Sur soumission/],
   ];
   for (const [forfait, duree, attendu] of grille) {

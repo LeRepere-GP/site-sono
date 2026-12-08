@@ -20,7 +20,7 @@
     // base = 1 jour · j2 = 2 jours · sem = 3 à 7 jours. Durée absente = sur soumission (plus de 7 jours : toujours sur soumission)
     dj:  {nom:'DJ / party',base:[395,'/ événement'],j2:[465,'fin de semaine, 2 jours'],sem:[600,'semaine, 3 à 7 jours']},
     conf:{nom:'Conférence / corporatif',base:[665,'/ événement'],j2:[1130,'2 jours']},
-    trio:{nom:'Spectacle trio musical',base:[1150,'/ événement']},
+    quatuor:{nom:'Spectacle quatuor musical',base:[1250,'/ événement']},
     perso:{nom:'Forfait personnalisé'}
   };
   var du=document.getElementById('duree'),est=document.getElementById('estimation'),pa=document.getElementById('prix-affiche');
@@ -59,7 +59,7 @@
     // [libellé, catégorie de prix, nombre de jours minimum]
     tous:[['1 journée','base',1],['2 jours','j2',2],['3 à 7 jours','sem',3],['Plus de 7 jours','plus',8]],
     conf:[['1 journée','base',1],['2 jours','j2',2],['3 jours et plus','plus',3]],
-    trio:[['1 journée','base',1],['2 jours et plus','plus',2]]
+    quatuor:[['1 journée','base',1],['2 jours et plus','plus',2]]
   };
   function majDurees(){
     var r=f.querySelector('input[name=Forfait]:checked'),liste=DUREES[r&&r.dataset.cle]||DUREES.tous;
