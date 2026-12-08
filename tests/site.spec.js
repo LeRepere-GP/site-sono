@@ -164,14 +164,14 @@ test.describe('Formulaire : durées et prix', () => {
   });
 
   const grille = [
-    ['dj', '1 journée', /^395 \$/],
+    ['dj', '1 journée', /^400 \$/],
     ['dj', '2 jours', /^465 \$/],
     ['dj', '3 à 7 jours', /^600 \$/],
     ['dj', 'Plus de 7 jours', /^Sur soumission/],
-    ['conf', '1 journée', /^665 \$/],
+    ['conf', '1 journée', /^850 \$/],
     ['conf', '2 jours', /^1 130 \$/],
     ['conf', '3 jours et plus', /^Sur soumission/],
-    ['quatuor', '1 journée', /^1 250 \$/],
+    ['quatuor', '1 journée', /^1 050 \$/],
     ['quatuor', '2 jours et plus', /^Sur soumission/],
     ['perso', '1 journée', /^Sur soumission/],
   ];
