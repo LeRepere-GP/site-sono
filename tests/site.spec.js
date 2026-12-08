@@ -157,22 +157,22 @@ test.describe('Formulaire : durées et prix', () => {
     expect(await durees(page)).toEqual(['1 journée', '2 jours', '3 à 7 jours', 'Plus de 7 jours']);
     await page.check('input[data-cle=conf]');
     expect(await durees(page)).toEqual(['1 journée', '2 jours', '3 jours et plus']);
-    await page.check('input[data-cle=trio]');
+    await page.check('input[data-cle=quatuor]');
     expect(await durees(page)).toEqual(['1 journée', '2 jours et plus']);
     await page.check('input[data-cle=perso]');
     expect(await durees(page)).toEqual(['1 journée', '2 jours', '3 à 7 jours', 'Plus de 7 jours']);
   });
 
   const grille = [
-    ['dj', '1 journée', /^395 \$/],
-    ['dj', '2 jours', /^465 \$/],
-    ['dj', '3 à 7 jours', /^600 \$/],
+    ['dj', '1 journée', /^400 \$/],
+    ['dj', '2 jours', /^470 \$/],
+    ['dj', '3 à 7 jours', /^610 \$/],
     ['dj', 'Plus de 7 jours', /^Sur soumission/],
-    ['conf', '1 journée', /^665 \$/],
-    ['conf', '2 jours', /^1 130 \$/],
+    ['conf', '1 journée', /^850 \$/],
+    ['conf', '2 jours', /^1 305 \$/],
     ['conf', '3 jours et plus', /^Sur soumission/],
-    ['trio', '1 journée', /^1 150 \$/],
-    ['trio', '2 jours et plus', /^Sur soumission/],
+    ['quatuor', '1 journée', /^1 300 \$/],
+    ['quatuor', '2 jours et plus', /^Sur soumission/],
     ['perso', '1 journée', /^Sur soumission/],
   ];
   for (const [forfait, duree, attendu] of grille) {
@@ -226,7 +226,7 @@ test.describe('Formulaire : envoi', () => {
     expect(champ(c, 'Heure de début')).toBe('19:00');
     expect(champ(c, "Taille de l'audience")).toBe('150 personnes et moins');
     expect(champ(c, 'Événement extérieur')).toBe('Oui');
-    expect(champ(c, 'Prix affiché')).toMatch(/1\D{1,3}130\D{1,3}\$ \(2 jours\)/);
+    expect(champ(c, 'Prix affiché')).toMatch(/1\D{1,3}305\D{1,3}\$ \(2 jours\)/);
     // Remise à zéro
     await expect(page.locator('#duree')).toHaveValue('1 journée');
     await expect(page.locator('#exterieur')).not.toBeChecked();

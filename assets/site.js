@@ -15,12 +15,12 @@
   function verif(){var bad=!!(de.value&&de.value<min);de.setCustomValidity(bad?'Choisissez une date au moins 7 jours à l\u2019avance. Pour un besoin urgent, contactez-nous par texto ou appel.':'');de.classList.toggle('invalide',bad);aide.classList.toggle('alerte',bad)}
   de.addEventListener('input',verif);de.addEventListener('change',verif);
 
-  // Prix selon le forfait et la durée (prix 2026-2027) : modifier ici au besoin
+  // Prix selon le forfait et la durée (prix 2027) : modifier ici au besoin
   var PRIX={
     // base = 1 jour · j2 = 2 jours · sem = 3 à 7 jours. Durée absente = sur soumission (plus de 7 jours : toujours sur soumission)
-    dj:  {nom:'DJ / party',base:[395,'/ événement'],j2:[465,'fin de semaine, 2 jours'],sem:[600,'semaine, 3 à 7 jours']},
-    conf:{nom:'Conférence / corporatif',base:[665,'/ événement'],j2:[1130,'2 jours']},
-    trio:{nom:'Spectacle trio musical',base:[1150,'/ événement']},
+    dj:  {nom:'DJ / party',base:[400,'/ événement'],j2:[470,'fin de semaine, 2 jours'],sem:[610,'semaine, 3 à 7 jours']},
+    conf:{nom:'Conférence / corporatif',base:[850,'/ événement'],j2:[1305,'2 jours']},
+    quatuor:{nom:'Spectacle quatuor musical',base:[1300,'/ événement']},
     perso:{nom:'Forfait personnalisé'}
   };
   var du=document.getElementById('duree'),est=document.getElementById('estimation'),pa=document.getElementById('prix-affiche');
@@ -46,8 +46,8 @@
     var x=prix(r.dataset.cle),nom=PRIX[r.dataset.cle].nom;
     est.hidden=false;
     if(x){
-      est.innerHTML='Prix estimé : '+(x.dep?'à partir de ':'')+'<b class="m">'+m(x.v)+'</b> '+(x.u.charAt(0)==='/'?x.u:'('+x.u+')')+'<small>'+nom+' · tout inclus, aucune taxe · prix 2026-2027. Le prix final est confirmé dans votre soumission.</small>';
-      pa.value=(x.dep?'À partir de ':'')+m(x.v)+' ('+(x.u.charAt(0)==='/'?'1 événement':x.u)+') · '+nom+' · prix 2026-2027';
+      est.innerHTML='Prix estimé : '+(x.dep?'à partir de ':'')+'<b class="m">'+m(x.v)+'</b> '+(x.u.charAt(0)==='/'?x.u:'('+x.u+')')+'<small>'+nom+' · tout inclus, aucune taxe · prix 2027. Le prix final est confirmé dans votre soumission.</small>';
+      pa.value=(x.dep?'À partir de ':'')+m(x.v)+' ('+(x.u.charAt(0)==='/'?'1 événement':x.u)+') · '+nom+' · prix 2027';
     }else{
       var raison=grosse()?'audience de plus de 150 personnes':'';
       est.innerHTML='Prix estimé : <b class="m">sur soumission</b><small>'+nom+(raison?' · '+raison:'')+' · on vous prépare un prix selon vos besoins.</small>';
@@ -59,7 +59,7 @@
     // [libellé, catégorie de prix, nombre de jours minimum]
     tous:[['1 journée','base',1],['2 jours','j2',2],['3 à 7 jours','sem',3],['Plus de 7 jours','plus',8]],
     conf:[['1 journée','base',1],['2 jours','j2',2],['3 jours et plus','plus',3]],
-    trio:[['1 journée','base',1],['2 jours et plus','plus',2]]
+    quatuor:[['1 journée','base',1],['2 jours et plus','plus',2]]
   };
   function majDurees(){
     var r=f.querySelector('input[name=Forfait]:checked'),liste=DUREES[r&&r.dataset.cle]||DUREES.tous;
