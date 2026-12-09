@@ -168,8 +168,8 @@ test.describe('Formulaire : durées et prix', () => {
     ['dj', '2 jours', /^470 \$/],
     ['dj', '3 à 7 jours', /^610 \$/],
     ['dj', 'Plus de 7 jours', /^Sur soumission/],
-    ['conf', '1 journée', /^850 \$/],
-    ['conf', '2 jours', /^1 305 \$/],
+    ['conf', '1 journée', /^900 \$/],
+    ['conf', '2 jours', /^1 380 \$/],
     ['conf', '3 jours et plus', /^Sur soumission/],
     ['quatuor', '1 journée', /^1 300 \$/],
     ['quatuor', '2 jours et plus', /^Sur soumission/],
@@ -226,7 +226,7 @@ test.describe('Formulaire : envoi', () => {
     expect(champ(c, 'Heure de début')).toBe('19:00');
     expect(champ(c, "Taille de l'audience")).toBe('150 personnes et moins');
     expect(champ(c, 'Événement extérieur')).toBe('Oui');
-    expect(champ(c, 'Prix affiché')).toMatch(/1\D{1,3}305\D{1,3}\$ \(2 jours\)/);
+    expect(champ(c, 'Prix affiché')).toMatch(/1\D{1,3}380\D{1,3}\$ \(2 jours\)/);
     // Remise à zéro
     await expect(page.locator('#duree')).toHaveValue('1 journée');
     await expect(page.locator('#exterieur')).not.toBeChecked();

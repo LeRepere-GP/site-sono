@@ -19,7 +19,7 @@
   var PRIX={
     // base = 1 jour · j2 = 2 jours · sem = 3 à 7 jours. Durée absente = sur soumission (plus de 7 jours : toujours sur soumission)
     dj:  {nom:'DJ / party',base:[400,'/ événement'],j2:[470,'fin de semaine, 2 jours'],sem:[610,'semaine, 3 à 7 jours']},
-    conf:{nom:'Conférence / corporatif',base:[850,'/ événement'],j2:[1305,'2 jours']},
+    conf:{nom:'Conférence / corporatif',base:[900,'/ événement'],j2:[1380,'2 jours']},
     quatuor:{nom:'Spectacle quatuor musical',base:[1300,'/ événement']},
     perso:{nom:'Forfait personnalisé'}
   };
