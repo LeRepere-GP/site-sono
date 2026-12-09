@@ -13,7 +13,7 @@ Aucun outil à installer pour publier : le site est fait de fichiers statiques. 
 | `index.html` | La page : textes, forfaits, « Bon à savoir », formulaire et styles |
 | `assets/site.js` | Le comportement du formulaire : prix estimé, durées par forfait, validation, envoi |
 | `assets/` | Logos et images |
-| `pdf/` | Fiches PDF des forfaits (version écran et version impression) et code QR |
+| `pdf/` | Fiche PDF des forfaits et code QR |
 | `CNAME` | Domaine personnalisé `lerepere.info` (ne pas supprimer) |
 | `tests/site.spec.js` | Tests automatiques du site |
 | `.github/workflows/tests.yml` | Lance les tests dans GitHub Actions |
