@@ -32,9 +32,7 @@
   function majAudience(){var g=grosse();aideAu.hidden=!g;aideAu.classList.toggle('alerte',g);au.classList.toggle('attention',g);
     chEst.hidden=!g;auEst.disabled=!g;auEst.required=g;if(!g){auEst.value='';marquer(auEst,false)}}
   au.addEventListener('change',majAudience);
-  var ext=document.getElementById('exterieur'),aideExt=document.getElementById('aide-exterieur');
-  function majExt(){aideExt.hidden=!ext.checked}
-  ext.addEventListener('change',majExt);
+  var ext=document.getElementById('exterieur');
   function prix(cle){var p=PRIX[cle],c=opt().dataset.p||'base';if(grosse())return null;return p&&p[c]?{v:p[c][0],u:p[c][1],dep:false}:null}
   function majPrix(){
     f.querySelectorAll('input[name=Forfait]').forEach(function(r){
@@ -108,7 +106,7 @@
         if(!d.success)throw new Error(d.message);
         f.reset();
         document.getElementById('est-entreprise').dispatchEvent(new Event('change'));
-        majDurees();du.value='1 journée';majAudience();majExt();majPrix();
+        majDurees();du.value='1 journée';majAudience();majPrix();
         st.className='statut ok';
         st.textContent='Merci ! Votre demande est bien envoyée. On vérifie la disponibilité de la date et on vous répond rapidement par courriel.';
       })
