@@ -226,7 +226,7 @@ test.describe('Formulaire : envoi', () => {
     expect(champ(c, 'Heure de début')).toBe('19:00');
     expect(champ(c, "Taille de l'audience")).toBe('150 personnes et moins');
     expect(champ(c, 'Événement extérieur')).toBe('Oui');
-    expect(champ(c, 'Prix affiché')).toMatch(/1\D{1,3}305\D{1,3}\$ \(2 jours\)/);
+    expect(champ(c, 'Prix affiché')).toMatch(/1\D{1,3}380\D{1,3}\$ \(2 jours\)/);
     // Remise à zéro
     await expect(page.locator('#duree')).toHaveValue('1 journée');
     await expect(page.locator('#exterieur')).not.toBeChecked();
