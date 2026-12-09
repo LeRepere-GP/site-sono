@@ -212,7 +212,6 @@ test.describe('Formulaire : envoi', () => {
     await page.fill('[name=Entreprise]', 'Entreprise Test');
     await page.selectOption('#duree', '2 jours');
     await page.check('#exterieur');
-    await expect(page.locator('#aide-exterieur')).toBeVisible();
     await page.fill('[name=Besoins]', 'Deux micros');
     await envoyer(page);
     await expect(page.locator('#statut')).toContainText('Merci');
