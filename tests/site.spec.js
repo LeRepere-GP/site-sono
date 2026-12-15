@@ -22,8 +22,14 @@ async function ouvrir(page) {
     envois.push(route.request().postData() || '');
     route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' });
   });
+  // Google Analytics : on ne laisse pas les tests gonfler les statistiques
+  const analytics = [];
+  await page.route(/googletagmanager\.com|google-analytics\.com/, (route) => {
+    analytics.push(route.request().url());
+    route.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
+  });
   await page.goto(PAGE);
-  return { erreurs, envois };
+  return { erreurs, envois, analytics };
 }
 
 // Extrait un champ d'un envoi multipart
@@ -251,4 +257,13 @@ test.describe('Formulaire : envoi', () => {
     await expect(page.locator('#statut')).toContainText("l’envoi n’a pas fonctionné");
     await expect(page.locator('#statut a[href^="mailto:"]')).toBeAttached();
   });
+});
+
+test('La balise Google (GTM-NQ4H7FD4) est installée sans erreur de sécurité', async ({ page }) => {
+  const { erreurs, analytics } = await ouvrir(page);
+  await page.waitForLoadState('load');
+  expect(analytics.some((u) => u.includes('gtm.js?id=GTM-NQ4H7FD4'))).toBe(true);
+  const couche = await page.evaluate(() => (window.dataLayer || []).map((a) => Array.from(a)[0]));
+  expect(couche).toContain('js');
+  expect(erreurs).toEqual([]);
 });
