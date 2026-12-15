@@ -267,3 +267,13 @@ test('La balise Google (GTM-NQ4H7FD4) est installée sans erreur de sécurité',
   expect(couche).toContain('js');
   expect(erreurs).toEqual([]);
 });
+
+test('la CSP laisse passer les envois de Google Analytics', async ({ page }) => {
+  await ouvrir(page);
+  const csp = await page.getAttribute('meta[http-equiv="Content-Security-Policy"]', 'content');
+  const connect = (csp.match(/connect-src([^;]*)/) || [])[1] || '';
+  // Hôtes vers lesquels la balise GTM-NQ4H7FD4 envoie réellement les visites (vérifié dans Chrome)
+  for (const hote of ['https://analytics.google.com', 'https://*.google-analytics.com', 'https://www.google.com', 'https://stats.g.doubleclick.net']) {
+    expect(connect).toContain(hote);
+  }
+});
