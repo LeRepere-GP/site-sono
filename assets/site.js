@@ -44,8 +44,8 @@
     var x=prix(r.dataset.cle),nom=PRIX[r.dataset.cle].nom;
     est.hidden=false;
     if(x){
-      est.innerHTML='Prix estimé : '+(x.dep?'à partir de ':'')+'<b class="m">'+m(x.v)+'</b> '+(x.u.charAt(0)==='/'?x.u:'('+x.u+')')+'<small>'+nom+' · tout inclus, aucune taxe · prix 2027. Le prix final est confirmé dans votre soumission.</small>';
-      pa.value=(x.dep?'À partir de ':'')+m(x.v)+' ('+(x.u.charAt(0)==='/'?'1 événement':x.u)+') · '+nom+' · prix 2027';
+      est.innerHTML='Prix estimé : '+(x.dep?'à partir de ':'')+'<b class="m">'+m(x.v)+'</b> avant taxes '+(x.u.charAt(0)==='/'?x.u:'('+x.u+')')+'<small>'+nom+' · tout inclus · prix 2027. Le prix final est confirmé dans votre soumission.</small>';
+      pa.value=(x.dep?'À partir de ':'')+m(x.v)+' avant taxes ('+(x.u.charAt(0)==='/'?'1 événement':x.u)+') · '+nom+' · prix 2027';
     }else{
       var raison=grosse()?'audience de plus de 150 personnes':'';
       est.innerHTML='Prix estimé : <b class="m">sur soumission</b><small>'+nom+(raison?' · '+raison:'')+' · on vous prépare un prix selon vos besoins.</small>';
