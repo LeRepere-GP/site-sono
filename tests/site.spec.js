@@ -53,7 +53,7 @@ test.describe('Page', () => {
   test('respecte la politique de sécurité (CSP) sans blocage', async ({ page }) => {
     const { erreurs } = await ouvrir(page);
     await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1);
-    await expect(page.locator('script:not([src])')).toHaveCount(0);
+    await expect(page.locator('script:not([src]):not([type="application/ld+json"])')).toHaveCount(0);
     // Le script du formulaire doit s'être exécuté (prix estimé calculé)
     await page.check('input[data-cle=dj]');
     await expect(page.locator('#estimation')).toBeVisible();
@@ -276,4 +276,13 @@ test('la CSP laisse passer les envois de Google Analytics', async ({ page }) => 
   for (const hote of ['https://analytics.google.com', 'https://*.google-analytics.com', 'https://www.google.com', 'https://stats.g.doubleclick.net']) {
     expect(connect).toContain(hote);
   }
+});
+
+test('les données structurées (JSON-LD) sont valides et sans téléphone', async ({ page }) => {
+  await page.goto('/index.html');
+  const brut = await page.locator('script[type="application/ld+json"]').textContent();
+  const d = JSON.parse(brut);
+  expect(d['@type']).toBe('LocalBusiness');
+  expect(d.name).toBe('Le Repère');
+  expect(brut).not.toMatch(/421[\s .-]?1285/);
 });

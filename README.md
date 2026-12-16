@@ -14,6 +14,7 @@ Aucun outil à installer pour publier : le site est fait de fichiers statiques. 
 | `assets/site.js` | Le comportement du formulaire : prix estimé, durées par forfait, validation, envoi |
 | `assets/` | Logos et images |
 | `pdf/` | Fiche PDF des forfaits et code QR |
+| `robots.txt`, `sitemap.xml` | Aident Google à trouver la page et la fiche PDF |
 | `CNAME` | Domaine personnalisé `lerepere.info` (ne pas supprimer) |
 | `tests/site.spec.js` | Tests automatiques du site |
 | `.github/workflows/tests.yml` | Lance les tests dans GitHub Actions |
@@ -37,7 +38,7 @@ Un prix apparaît à **quatre endroits**, à garder identiques :
 2. `assets/site.js` : la table `PRIX` (prix estimé du formulaire) et, au besoin, la table
    `DUREES` (durées offertes selon le forfait) ;
 3. `tests/site.spec.js` : la `grille` des prix testés ;
-4. `pdf/` : les deux fiches PDF.
+4. `pdf/` : la fiche PDF des forfaits (LeRepere_Forfaits_2027.pdf).
 
 Si seulement une partie est changée, les tests échouent : c'est voulu, pour ne jamais afficher un
 mauvais prix.
